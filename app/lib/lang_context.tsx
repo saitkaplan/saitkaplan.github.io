@@ -10,9 +10,9 @@ import {
 } from "./lang";
 
 interface LangContextValue {
-  /** The stored choice ("auto" follows the browser). */
+  /** Kayıtlı seçim ("auto" tarayıcıyı izler). */
   lang: Lang;
-  /** The language actually shown. */
+  /** Ekranda görünen dil. */
   active: ActiveLang;
   setLang: (lang: Lang) => void;
 }
@@ -23,9 +23,8 @@ function readActiveLang(): ActiveLang {
   return effectiveLang(readStoredLang(), navigator.language);
 }
 
-// The prerendered markup is English (<html lang="en">), so hydration starts
-// from "en" and only then picks up the visitor's real language — reading
-// navigator during the first render would make server and client disagree.
+// Kısıt: ön derlenen sayfa İngilizcedir; ilk çizim "en" ile başlar, gerçek
+// dil sonra gelir. İlk çizimde navigator okunursa iki taraf uyuşmaz.
 function serverActiveLang(): ActiveLang {
   return "en";
 }

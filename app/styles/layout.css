@@ -1,16 +1,23 @@
-/* Full-site layout (dev server until launch): nav, sections, footer. The
-   look stays on the drafting sheet — mono annotations, one blue. */
+/* Bütün sayfaların ortak düzeni: menü, 404 ve altbilgi. */
 
-/* ══ NAV ══ */
+/* ══ MENÜ ══ */
 .nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--sheet);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav_inner {
   display: flex;
-  align-items: center;
-  gap: 1.5rem;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
   max-width: var(--content-width);
-  width: 100%;
+  min-height: var(--nav-height);
   margin: 0 auto;
-  padding: 1.5rem;
+  padding: 0 var(--gutter);
 }
 
 .nav_name {
@@ -18,37 +25,46 @@
   letter-spacing: -0.02em;
   color: var(--ink);
   text-decoration: none;
-  margin-right: auto;
 }
 
 .nav_links {
   display: flex;
-  gap: 1rem;
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.04em;
+  gap: 1.25rem;
+  font-size: var(--fs-sm);
 }
 
 .nav_links a {
+  padding: 0.5rem 0;
   color: var(--pencil);
   text-decoration: none;
 }
 .nav_links a:hover { color: var(--blue); }
+
+.nav_controls {
+  display: flex;
+  gap: 0.75rem;
+  margin-left: auto;
+}
 
 .lang_switch {
   display: flex;
   gap: 0.25rem;
 }
 
-.lang_switch_button {
-  font-family: var(--mono);
-  font-size: var(--fs-2xs);
-  letter-spacing: 0.12em;
-  padding: 0.25rem 0.5rem;
+.lang_switch_button,
+.print_button {
+  min-height: 2.125rem;
   border: 1px solid var(--pencil);
   background: transparent;
   color: var(--pencil);
   cursor: pointer;
+}
+
+.lang_switch_button {
+  min-width: 2.375rem;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.12em;
 }
 .lang_switch_button[aria-pressed="true"] {
   border-color: var(--blue);
@@ -56,12 +72,49 @@
   color: var(--sheet);
 }
 
-/* ══ PAGE ══ */
+.print_button {
+  padding: 0 0.75rem;
+  border-color: var(--blue);
+  color: var(--blue);
+  font: 500 var(--fs-xs) var(--sans);
+}
+.print_button:hover {
+  background: var(--blue);
+  color: var(--sheet);
+}
+
+/* Dar ekranda sekmeler ikinci satıra iner, bar yine sabittir. */
+@media (max-width: 42rem) {
+  .nav_inner {
+    column-gap: 0.5rem;
+    padding-block: 0.5rem 0.125rem;
+  }
+  .nav_controls { gap: 0.5rem; }
+  .nav_links {
+    order: 1;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+}
+
+/* ══ BÖLÜM BAŞLIĞI ══ */
+.section_title {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin: 0;
+}
+
+/* ══ 404 ══ */
 .page {
   max-width: var(--content-width);
   width: 100%;
   margin: 0 auto;
-  padding: 1.5rem;
+  padding: var(--gutter);
 }
 
 .page_centered {
@@ -71,61 +124,30 @@
   gap: 1.5rem;
 }
 
-.section { padding: 2.5rem 0; }
-
-.section_title {
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--blue);
-  margin: 0 0 1rem;
-}
-
-.section_body {
-  margin: 0 0 1rem;
-  line-height: 1.6;
-}
-
-.link_list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
 .not_found_title {
   font-size: clamp(1.75rem, 6vw, 2.5rem);
   letter-spacing: -0.02em;
   margin: 0;
 }
 
-.back_link {
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.04em;
-}
+.back_link { font-size: var(--fs-sm); }
 
-/* ══ FOOTER ══ */
+/* ══ ALTBİLGİ ══ */
 .footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
   max-width: var(--content-width);
   width: 100%;
   margin: 0 auto;
-  padding: 1.5rem;
-  font-family: var(--mono);
-  font-size: var(--fs-2xs);
-  letter-spacing: 0.12em;
+  padding: 1.5rem var(--gutter) 2.5rem;
+  font-size: var(--fs-xs);
+  line-height: 1.6;
   color: var(--pencil);
 }
 
-.footer_links {
+.footer_row {
   display: flex;
-  gap: 1rem;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
 }
+
+.footer_note { margin: 0.75rem 0 0; }

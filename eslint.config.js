@@ -3,10 +3,8 @@ import tseslint from "typescript-eslint";
 import reactHooks from "eslint-plugin-react-hooks";
 import globals from "globals";
 
-// Flat config (ESLint 10). Type-aware linting is deliberately not enabled:
-// `npm run typecheck` already runs the full TypeScript compiler over the same
-// files with strict settings, so turning it on here would duplicate that work
-// on every lint run for no extra coverage.
+// Neden: tür bilgili lint kapalıdır; npm run typecheck aynı dosyaları sıkı
+// ayarla zaten derler, burada açmak aynı işi iki kez yapar.
 export default tseslint.config(
   { ignores: ["build/", ".react-router/", "node_modules/"] },
   js.configs.recommended,

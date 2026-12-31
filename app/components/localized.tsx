@@ -3,16 +3,16 @@ import type { LocalizedText } from "../content/site_copy";
 
 interface LocalizedProps {
   text: LocalizedText;
-  /** Element rendered once per language. Defaults to a block-level <p>. */
+  /** Her dil için bir kez çizilen öğe; verilmezse <p>. */
   as?: ElementType;
-  /** Use the inline visibility classes (en_inline/tr_inline) instead of the block ones. */
+  /** Blok yerine satır içi görünürlük sınıfları (en_inline, tr_inline). */
   inline?: boolean;
   className?: string;
   children?: ReactNode;
 }
 
-// Both language variants are rendered; base.css shows only the one matching
-// <html lang>, which the boot script sets before first paint.
+// Neden: iki dil birlikte çizilir, base.css yalnızca <html lang>'e uyanı
+// gösterir; dil ilk çizimden önce başlangıç betiğiyle seçilir.
 export function Localized({ text, as, inline = false, className, children }: LocalizedProps) {
   const Tag: ElementType = as ?? (inline ? "span" : "p");
   const suffix = inline ? "inline" : "content";
@@ -31,7 +31,7 @@ export function Localized({ text, as, inline = false, className, children }: Loc
   );
 }
 
-// For attributes (aria-label, title) that can hold only one string.
+// Tek metin alabilen öznitelikler için (aria-label, title).
 export function bilingualLabel(text: LocalizedText): string {
   return `${text.en} / ${text.tr}`;
 }

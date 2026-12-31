@@ -1,7 +1,11 @@
-/* ══ RESET & BASE ══ */
+/* ══ TEMEL ══ */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+/* Bölüme atlayınca başlık sabit barın altında kalmaz. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 1.5rem);
+}
 
 body {
   margin: 0;
@@ -13,8 +17,8 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
-  /* Sticky footer: <main> grows, so short pages pin the footer to the
-     bottom. 100vh first for browsers without dvh support. */
+  /* Kısıt: <main> uzar, kısa sayfada altbilgi dipte kalır. dvh bilmeyen
+     tarayıcı için önce 100vh. */
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -25,9 +29,8 @@ main { flex: 1; }
 
 a { color: var(--blue); }
 
-/* ══ LANG VISIBILITY ══ */
-/* Keyed off <html lang="…">: the boot script (app/lib/lang.ts) sets it
-   before <body> exists. */
+/* ══ DİL GÖRÜNÜRLÜĞÜ ══ */
+/* <html lang> değerini başlangıç betiği (app/lib/lang.ts) yazar. */
 .en_content { display: block; }
 .tr_content { display: none; }
 html[lang="tr"] .en_content { display: none; }
@@ -37,9 +40,9 @@ html[lang="tr"] .tr_content { display: block; }
 html[lang="tr"] .en_inline { display: none; }
 html[lang="tr"] .tr_inline { display: inline; }
 
-/* ══ ACCESSIBILITY ══ */
-/* Off-screen via transform, not display:none — the link must stay
-   focusable. Revealed on :focus for keyboard users. */
+/* ══ ERİŞİLEBİLİRLİK ══ */
+/* Neden: display:none odağı da kapatır; bağlantı ekran dışına itilir,
+   klavyeyle odaklanınca görünür. */
 .skip_link {
   position: absolute;
   top: 0;
@@ -59,8 +62,8 @@ html[lang="tr"] .tr_inline { display: inline; }
 .skip_link:focus { transform: translateY(0); }
 #main_content:focus { outline: none; }
 
-/* One global switch for motion sensitivity. Near-zero rather than 0 so
-   nothing waiting on a transitionend event breaks. */
+/* Neden: hareket azaltma tek yerden. Süre 0 değil sıfıra yakındır ki
+   transitionend bekleyen kod bozulmasın. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

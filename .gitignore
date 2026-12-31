@@ -12,24 +12,23 @@ Desktop.ini
 # Claude Code
 .claude/
 
-# Node / Vite / React Router build artifacts — GitHub Actions rebuilds these,
-# they are never committed.
+# Derleme çıktıları; yayında GitHub Actions yeniden üretir.
 node_modules/
 build/
 .react-router/
 
-# Secrets — never committed
+# Sırlar; commit'lenmez
 .env
 .env.local
 .env.*.local
 
-# Logs
+# Günlükler
 *.log
 npm-debug.log*
 
-# TypeScript incremental build
+# TypeScript artımlı derleme
 *.tsbuildinfo
 
-# Editors
+# Editörler
 .vscode/
 .idea/

@@ -19,10 +19,8 @@ export function effectiveLang(lang: Lang, navigatorLanguage: string): ActiveLang
   return navigatorLanguage.toLowerCase().startsWith("tr") ? "tr" : "en";
 }
 
-// ── External store ──
-// localStorage is the source of truth, not React state, so the provider
-// subscribes to it through useSyncExternalStore instead of copying it into
-// state from an effect.
+// Neden: dilin asıl kaydı localStorage'dadır; React durumuna kopyalanmaz,
+// useSyncExternalStore ile dinlenir.
 
 const listeners = new Set<() => void>();
 
@@ -35,23 +33,20 @@ export function subscribeLang(listener: () => void): () => void {
 
 export function storeLang(next: Lang): void {
   localStorage.setItem(LANG_KEY, next);
-  // Content visibility is keyed off html[lang] in base.css.
+  // Hangi dilin görüneceğini base.css html[lang]'den okur.
   document.documentElement.lang = effectiveLang(next, navigator.language);
   for (const listener of listeners) listener();
 }
 
-// Prerender has no localStorage; this matches the <html lang="en"> baked
-// into the static markup, so hydration starts from the served values.
+// Kısıt: ön derlemede localStorage yoktur; değer, sunulan sayfadaki
+// <html lang="en"> ile aynı olmalı.
 export function serverLang(): Lang {
   return "auto";
 }
 
-/**
- * Inlined into <head> as a blocking script (see app/root.tsx) so the chosen
- * language applies before first paint. Plain JS, not TS: it runs before any
- * bundle loads, so it can't import from this module — keep it in sync with
- * the logic above by hand. Only touches <html>; <body> does not exist yet.
- */
+// Kısıt: <head>'e gömülür (app/root.tsx), dil ilk çizimden önce seçilir.
+// Paketlerden önce koştuğu için bu dosyadan içe aktaramaz; yukarıdaki
+// mantıkla elle eş tutulur.
 export const langBootScript = `(function () {
   var lang = localStorage.getItem(${JSON.stringify(LANG_KEY)}) || "auto";
   var effective = lang === "auto" ? (navigator.language.toLowerCase().indexOf("tr") === 0 ? "tr" : "en") : lang;

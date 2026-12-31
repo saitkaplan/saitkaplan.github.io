@@ -1,0 +1,63 @@
+/* Baskı ve PDF: özgeçmiş tek A4 sayfaya sığar. */
+.print_only { display: none; }
+
+@media print {
+  /* Neden: sayfa payı sıfırken tarayıcı kendi tarih ve adres satırını
+     basmaz; pay içerikten verilir. */
+  @page { size: A4; margin: 0; }
+
+  html, body { background: none; }
+  body { display: block; min-height: 0; }
+  .nav, .footer, .skip_link, #contact { display: none; }
+  .print_only { display: block; }
+
+  .profile {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 14mm 16mm 0;
+    border: 0;
+    background: none;
+    font-size: 9.5pt;
+    print-color-adjust: exact;
+  }
+
+  /* Neden: sıkı harf aralığında PDF'ten okunan ad bitişik çıkıyordu. */
+  .profile_name { font-size: 22pt; letter-spacing: 0; text-align: left; }
+  .profile_rule { margin: 2.5mm 0 1.5mm; }
+  .profile_headline { flex-direction: row; justify-content: flex-start; font-size: 10pt; }
+  .profile_headline li + li::before { content: "·"; margin: 0 0.375rem; }
+
+  .print_contact { display: flex; list-style: none; margin: 1mm 0 0; padding: 0; font-size: 9pt; }
+  .print_contact a { color: var(--blue); text-decoration: none; }
+  .print_contact li + li::before { content: "·"; margin: 0 0.375rem; color: var(--pencil); }
+
+  .profile_section { margin-top: 5.5mm; }
+  .section_title { font-size: 8pt; break-after: avoid; }
+  .profile_text { margin-top: 1.25mm; font-size: 9.5pt; line-height: 1.4; }
+
+  /* Kurum ve teknolojiler başlığın yanına, tarih satırın sonuna geçer. */
+  .entry {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    column-gap: 3mm;
+    padding: 1.75mm 0;
+    break-inside: avoid;
+  }
+  .entry + .entry { border-top: 0.25pt solid var(--grid); }
+  .entry_head { display: contents; }
+  .entry_title { grid-area: 1 / 1; }
+  .entry_detail { grid-area: 1 / 2; }
+  .entry_period { grid-area: 1 / 3; }
+  .entry_summary { grid-area: 2 / 1 / auto / -1; }
+  .entry_title { font-size: 10.5pt; }
+  .entry_title a, .entry_detail a { color: inherit; text-decoration: none; }
+  .entry_period, .entry_detail { font-size: 8.5pt; }
+  .entry_detail { margin: 0; }
+  .entry_summary { margin-top: 0.5mm; line-height: 1.35; }
+
+  /* Yetenekler: ad ve açıklama aynı satırda. */
+  .entry:not(:has(.entry_detail, .entry_period)) { grid-template-columns: 18mm 1fr; }
+  .entry:not(:has(.entry_detail, .entry_period)) .entry_summary { grid-area: 1 / 2; margin: 0; }
+}

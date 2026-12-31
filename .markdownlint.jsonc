@@ -1,7 +1,6 @@
-// markdownlint settings for this repository (the VS Code extension reads
-// this file). While it exists the extension's own defaults are not applied,
-// so the extension default "MD013": false is written out here.
+// Kısıt: bu dosya varken VS Code eklentisinin kendi varsayılanları geçerli
+// değildir; onun "MD013": false değeri burada yazılır.
 {
-  // Line length: README paragraphs are written as prose, one line each.
+  // Satır uzunluğu: README'de paragraf tek satırdır.
   "MD013": false
 }

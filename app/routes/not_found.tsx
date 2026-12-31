@@ -3,7 +3,6 @@ import { metaCopy, notFoundCopy } from "../content/site_copy";
 import { homePath, mainContentId } from "../lib/paths";
 import { buildMeta } from "../lib/seo";
 import { usePageTitle } from "../lib/use_page_title";
-import "../styles/layout.css";
 
 export function meta() {
   return buildMeta({

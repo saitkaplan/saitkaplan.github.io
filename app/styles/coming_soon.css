@@ -1,5 +1,4 @@
-/* The pre-launch page — the original index.html's styles, unchanged in
-   look; only the class names follow the project's naming. */
+/* Yayın öncesi sayfanın stili. */
 .coming_soon {
   display: grid;
   place-items: center;
@@ -19,7 +18,7 @@
   margin: 0;
 }
 
-/* Dimension line — the annotation rule from a technical drawing. */
+/* Ölçü çizgisi: teknik çizimdeki gibi. */
 .dimension {
   display: flex;
   align-items: center;

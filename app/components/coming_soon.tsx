@@ -3,8 +3,7 @@ import { mainContentId } from "../lib/paths";
 import { Localized } from "./localized";
 import "../styles/coming_soon.css";
 
-// The pre-launch page, carried over unchanged in look from the original
-// index.html: the name over a dimension line from a technical drawing.
+// Yayın öncesi sayfa: ad ve altında teknik çizimdeki ölçü çizgisi.
 export function ComingSoon() {
   return (
     <main className="coming_soon" id={mainContentId} tabIndex={-1}>

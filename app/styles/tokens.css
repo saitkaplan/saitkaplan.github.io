@@ -1,9 +1,9 @@
-/* Design tokens, carried over from the original coming-soon page: a sheet
-   of drafting paper with a faint grid, ink, a pencil grey for annotations
-   and a single drafting blue. */
+/* Tasarım değerleri: teknik çizim kâğıdı, mürekkep, kurşun kalem, tek mavi. */
 :root {
   --sheet: #eceded;
+  --panel: #f7f8f8;
   --grid: #dcdedf;
+  --line: #c9cdd0;
   --ink: #16191c;
   --pencil: #5f666c;
   --blue: #1f4b8f;
@@ -11,11 +11,21 @@
   --sans: "IBM Plex Sans", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  /* Type scale for small UI text. Nothing user-facing goes below --fs-2xs.
-     Headings are fluid (clamp) and sit outside this scale. */
+  /* Kısıt: görünen hiçbir metin --fs-2xs'in altına inmez. Başlıklar
+     akışkandır (clamp), bu ölçeğin dışında kalır. */
   --fs-2xs: 11px;
   --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-lg: 18px;
 
   --grid-size: 2.5rem;
-  --content-width: 40rem;
+  --content-width: 46rem;
+  --gutter: 1.5rem;
+  --nav-height: 3.5rem;
+}
+
+/* Dar ekranda sabit bar iki satırdır (layout.css). */
+@media (max-width: 42rem) {
+  :root { --nav-height: 5.25rem; }
 }

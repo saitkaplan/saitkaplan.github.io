@@ -5,13 +5,12 @@ interface PageMetaInput {
   path: string;
   title: string;
   description: string;
-  /** Set on pages that shouldn't be indexed (the 404). */
+  /** Dizine girmeyecek sayfada verilir (404). */
   noindex?: boolean;
 }
 
-// Single source for every route's <title>, description, canonical link and
-// Open Graph tags. The served HTML is always the English render; the
-// language switch only changes what a visitor's browser shows afterwards.
+// Kısıt: başlık, açıklama ve Open Graph etiketlerinin tek kaynağı. Sunulan
+// HTML hep İngilizcedir; dil düğmesi yalnızca tarayıcıda görüneni değiştirir.
 export function buildMeta({ path, title, description, noindex }: PageMetaInput): MetaDescriptor[] {
   const url = absoluteUrl(path);
   const tags: MetaDescriptor[] = [
