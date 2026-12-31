@@ -24,6 +24,8 @@ export function Layout({ children }: { children: ReactNode }) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
+        <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+        <link rel="apple-touch-icon" href="/apple_touch_icon.png" />
         <Links />
         <script dangerouslySetInnerHTML={{ __html: langBootScript }} />
       </head>
